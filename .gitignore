@@ -1,0 +1,11 @@
+.git-local/
+.agents/
+.aws/
+.codex/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+data/
+outputs/
+
+/online+retail.zip
