@@ -15,13 +15,14 @@ from nbformat.v4 import new_output
 def execute_inline(notebook):
     """Execute Python notebooks in-process when the environment blocks kernel sockets."""
     from IPython.core.interactiveshell import InteractiveShell
-    from matplotlib_inline.backend_inline import configure_inline_support
+    from matplotlib_inline.backend_inline import configure_inline_support, set_matplotlib_formats
 
     import matplotlib
     matplotlib.use('module://matplotlib_inline.backend_inline')
     InteractiveShell.clear_instance()
     shell = InteractiveShell.instance()
     configure_inline_support(shell, 'inline')
+    set_matplotlib_formats('png')
     for count, cell in enumerate((c for c in notebook.cells if c.cell_type == 'code'), 1):
         cell.execution_count = count
         cell.outputs = []
@@ -40,6 +41,7 @@ def execute_inline(notebook):
         for name, stream in [('stdout', stdout), ('stderr', stderr)]:
             if stream.getvalue():
                 cell.outputs.insert(0, new_output('stream', name=name, text=stream.getvalue()))
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
